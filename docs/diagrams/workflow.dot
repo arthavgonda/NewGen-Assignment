@@ -1,0 +1,19 @@
+digraph WF {
+graph [rankdir=LR, bgcolor="#f4f2ed", pad=0.3, nodesep=0.45, ranksep=0.55, fontname="Helvetica"];
+node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#bdb6a6", fontname="Helvetica", fontsize=11, margin="0.18,0.08"];
+edge [color="#5b616b", fontname="Helvetica", fontsize=9, fontcolor="#5b616b"];
+DRAFT; UNDER_REVIEW [fillcolor="#f8edd3", color="#d8b766"]; CREDIT_APPROVAL [fillcolor="#e0ebee", color="#9fbfc8"];
+APPROVED [fillcolor="#e4ede7", color="#9fbfae"]; DISBURSED [fillcolor="#dfe9e0", color="#9fbfae"];
+CORE_BANKING_PUSH [label="CORE_BANKING_PUSH\n(system)", style="rounded,dashed,filled"];
+EXIT [fillcolor="#2f343b", fontcolor="#ffffff", color="#2f343b"];
+REJECTED [fillcolor="#f5e1dc", color="#d9a99e"];
+DRAFT -> UNDER_REVIEW [label="submit\n(eligibility ok)"];
+UNDER_REVIEW -> CREDIT_APPROVAL [label="reviewer\napproves"];
+CREDIT_APPROVAL -> APPROVED [label="credit approves\nform generated"];
+APPROVED -> DISBURSED [label="disburse once"];
+DISBURSED -> CORE_BANKING_PUSH [label="push utility"];
+CORE_BANKING_PUSH -> EXIT [label="same txn"];
+UNDER_REVIEW -> REJECTED [label="auto (rules fail)\nor reviewer + reason"];
+CREDIT_APPROVAL -> REJECTED [label="credit rejects\n+ reason"];
+{rank=same; UNDER_REVIEW; REJECTED}
+}

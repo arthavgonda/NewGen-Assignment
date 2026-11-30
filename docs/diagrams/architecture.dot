@@ -1,0 +1,15 @@
+digraph A {
+graph [rankdir=TB, bgcolor="#f4f2ed", pad=0.3, nodesep=0.35, ranksep=0.45, fontname="Helvetica"];
+node [shape=box, style="filled", fillcolor="#ffffff", color="#bdb6a6", fontname="Helvetica", fontsize=11, margin="0.2,0.1"];
+edge [color="#5b616b", arrowsize=0.7];
+subgraph cluster_ui { label="Presentation"; fontsize=10; fontcolor="#5b616b"; color="#d6d1c5"; style="rounded";
+  console [label="console\nmenu driven CLI"]; web [label="web\nJDK HttpServer + JSON API\nHTML/CSS/JS"]; }
+subgraph cluster_svc { label="Business logic"; fontsize=10; fontcolor="#5b616b"; color="#d6d1c5"; style="rounded";
+  svc [label="service\nCustomerService  LoanApplicationService\nDecisionService  DisbursementService\nEligibilityAssessor  LoanCalculator  WorkflowRules\nReportService  ApplicationFormService", fillcolor="#e4ede7", color="#9fbfae"];
+  util [label="utility\nReviewMonitorUtility\nCoreBankingPushUtility\nUtilityScheduler (ScheduledExecutorService)"]; }
+cfg [label="config\nAppConfig  ProductRuleBook  BusinessClock"];
+dao [label="dao\nDatabase (transactions)  CustomerDao  LoanApplicationDao\nDisbursementDao  HistoryDao  AlertDao  UtilityRunDao\nCoreBankingDao  ReportDao (reports.sql)"];
+db [label="MySQL\n7 tables, FK / UNIQUE / CHECK constraints", shape=cylinder, fillcolor="#1f2328", fontcolor="#ffffff", color="#1f2328"];
+files [label="files\nCSV exports, application forms,\nproduct-rules.properties", shape=folder];
+console -> svc; web -> svc; util -> dao; svc -> dao; svc -> cfg; util -> files; svc -> files; dao -> db;
+}
